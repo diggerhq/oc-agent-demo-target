@@ -20,7 +20,7 @@ export function parseDuration(input) {
     throw new TypeError("parseDuration: expected a non-empty string");
   }
 
-  const re = /(\d+)\s*([a-z])/gi;
+  const re = /(\d+(?:\.\d+)?)\s*([a-z])/gi;
   let total = 0;
   let matched = false;
   let m;
