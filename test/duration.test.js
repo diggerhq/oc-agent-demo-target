@@ -13,6 +13,11 @@ test("parses combined units", () => {
   assert.equal(parseDuration("1h30m15s"), 5_415_000);
 });
 
+test("parses milliseconds", () => {
+  assert.equal(parseDuration("250ms"), 250);
+  assert.equal(parseDuration("1s250ms"), 1_250);
+});
+
 test("rejects bad input", () => {
   assert.throws(() => parseDuration(""), TypeError);
   assert.throws(() => parseDuration("nope"), RangeError);

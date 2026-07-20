@@ -1,9 +1,11 @@
 // Parse a human-readable duration like "1h30m" or "45s" into milliseconds.
 //
-// Supported units: s (seconds), m (minutes), h (hours), d (days), w (weeks).
-// A string may combine several parts, e.g. "1h30m15s".
+// Supported units: ms (milliseconds), s (seconds), m (minutes), h (hours),
+// d (days), w (weeks).
+// A string may combine several parts, e.g. "1h30m15s" or "1s250ms".
 
 const UNITS = {
+  ms: 1,
   s: 1_000,
   m: 60_000,
   h: 3_600_000,
@@ -20,7 +22,7 @@ export function parseDuration(input) {
     throw new TypeError("parseDuration: expected a non-empty string");
   }
 
-  const re = /(\d+)\s*([a-z])/gi;
+  const re = /(\d+)\s*([a-z]+)/gi;
   let total = 0;
   let matched = false;
   let m;
