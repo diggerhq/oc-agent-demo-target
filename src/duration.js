@@ -20,11 +20,16 @@ export function parseDuration(input) {
     throw new TypeError("parseDuration: expected a non-empty string");
   }
 
-  const re = /(\d+)\s*([a-z])/gi;
+  const str = input.trim();
+  // Sticky match so each token must start exactly where the previous one
+  // left off; anything left unconsumed (unknown text, stray characters)
+  // means the input as a whole is invalid rather than being silently
+  // ignored.
+  const re = /(\d+)\s*([a-z])\s*/iy;
   let total = 0;
   let matched = false;
   let m;
-  while ((m = re.exec(input)) !== null) {
+  while (re.lastIndex < str.length && (m = re.exec(str)) !== null) {
     const value = Number(m[1]);
     const unit = m[2].toLowerCase();
     const ms = UNITS[unit];
@@ -35,7 +40,7 @@ export function parseDuration(input) {
     matched = true;
   }
 
-  if (!matched) {
+  if (!matched || re.lastIndex !== str.length) {
     throw new RangeError(`parseDuration: no duration found in "${input}"`);
   }
   return total;
