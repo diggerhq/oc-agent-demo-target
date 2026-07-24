@@ -18,3 +18,9 @@ test("rejects bad input", () => {
   assert.throws(() => parseDuration("nope"), RangeError);
   assert.throws(() => parseDuration("5x"), RangeError);
 });
+
+test("rejects trailing or interleaved garbage instead of ignoring it", () => {
+  assert.throws(() => parseDuration("10mx"), RangeError);
+  assert.throws(() => parseDuration("5s garbage"), RangeError);
+  assert.throws(() => parseDuration("1h!!30m"), RangeError);
+});
